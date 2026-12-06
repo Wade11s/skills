@@ -41,7 +41,8 @@ node scripts/upstream-diff.mjs
 The script clones the upstream repository into `.cache/` once, fetches the default branch and
 the pinned commit, then prints every upstream path that changed since the pin, mapped to its
 local counterpart. It modifies nothing, except with `--map`, which regenerates
-`docs/planning/upstream-map.json` for every upstream path at the pin. Delete
+`docs/planning/upstream-map.json` for every upstream path at the pin. Each entry is `local`
+(present here), `missing` (mapped by rule but absent), `removed`, or `unmapped`. Delete
 `.cache/upstream-plugins` after moving the pin, so the cache refetches from scratch.
 
 To take a change:

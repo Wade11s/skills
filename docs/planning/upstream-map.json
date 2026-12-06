@@ -316,12 +316,12 @@
     {
       "upstream": "pstack/skills/poteto-help/references/prompting.md",
       "local": "skills/pstack-pi/pstack-help/references/prompting.md",
-      "status": "local"
+      "status": "missing"
     },
     {
       "upstream": "pstack/skills/poteto-help/references/recipes.md",
       "local": "skills/pstack-pi/pstack-help/references/recipes.md",
-      "status": "local"
+      "status": "missing"
     },
     {
       "upstream": "pstack/skills/poteto-mode/SKILL.md",
@@ -446,17 +446,17 @@
     {
       "upstream": "pstack/skills/poteto-mode/scripts/bootstrap.ts",
       "local": "skills/pstack-pi/pstack-poteto-mode/scripts/bootstrap.ts",
-      "status": "local"
+      "status": "missing"
     },
     {
       "upstream": "pstack/skills/poteto-mode/scripts/bun.lock",
       "local": "skills/pstack-pi/pstack-poteto-mode/scripts/bun.lock",
-      "status": "local"
+      "status": "missing"
     },
     {
       "upstream": "pstack/skills/poteto-mode/scripts/package.json",
       "local": "skills/pstack-pi/pstack-poteto-mode/scripts/package.json",
-      "status": "local"
+      "status": "missing"
     },
     {
       "upstream": "pstack/skills/poteto-mode/scripts/watch-pr/cli.test.ts",

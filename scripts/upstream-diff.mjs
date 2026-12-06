@@ -92,6 +92,9 @@ function mapEntry(upstreamPath) {
   if (local.startsWith("(unmapped)")) {
     return { upstream: upstreamPath, local: null, status: "unmapped" };
   }
+  if (!existsSync(path.join(ROOT, local))) {
+    return { upstream: upstreamPath, local, status: "missing" };
+  }
   return { upstream: upstreamPath, local, status: "local" };
 }
 
@@ -100,9 +103,7 @@ function main() {
   const branch = defaultBranch();
 
   if (process.argv.includes("--map")) {
-    const tree = git(["ls-tree", "-r", "--name-only", `origin/${branch}`, "--", SCOPE], {
-      cwd: CACHE,
-    });
+    const tree = git(["ls-tree", "-r", "--name-only", PIN, "--", SCOPE], { cwd: CACHE });
     const entries = [
       ...new Set(
         tree
@@ -116,8 +117,12 @@ function main() {
     const target = path.join(ROOT, "docs", "planning", "upstream-map.json");
     mkdirSync(path.dirname(target), { recursive: true });
     writeFileSync(target, `${JSON.stringify({ pin: PIN, branch, scope: SCOPE, entries }, null, 2)}\n`);
+    const counts = entries.reduce((out, entry) => {
+      out[entry.status] = (out[entry.status] ?? 0) + 1;
+      return out;
+    }, {});
     process.stdout.write(
-      `wrote ${entries.length} mapping(s) to ${path.relative(ROOT, target)}\n`,
+      `wrote ${entries.length} mapping(s) to ${path.relative(ROOT, target)} ${JSON.stringify(counts)}\n`,
     );
     return;
   }

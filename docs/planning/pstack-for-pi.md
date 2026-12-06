@@ -372,7 +372,7 @@ Pi 没有 todo 工具，所以用**状态文件 + 强制脚本**保证进度可�
 
 - **文档**：`docs/guide/` 10 页 → 保留 01 setup、02 poteto-mode、03/04/05/06 主体、08 principles、09 make-it-yours、10 recipes；删 07 overnight 的 Automations/Projects 部分与团队协作段。图片 6 张可保留（2.3M，可选压缩）。
 - **许可证**：本仓库根 `LICENSE` 放 MIT（自有部分）；`NOTICE.md` 明确 `skills/pstack-*` 与 `docs/guide/*` 派生自 `cursor/plugins/pstack`（MIT, © 2026 Lauren Tan），附上游 LICENSE 全文与 pin 的 commit。每个派生 SKILL.md 不重复版权头（保持上游清爽风格），归属集中在 NOTICE + README。
-- **上游同步**：`UPSTREAM.md` 记录 `cursor/plugins@ab87fbc` / pstack `0.15.51`；`scripts/upstream-diff.mjs` 拉取上游 `pstack/`，列出 pin 之后有改动的文件及本地对应路径（`--json` 给机器读）。适配改动不做 patch 文件（文本已重写，patch 会持续冲突），只做**语义对照表**：`--map` 重新生成 `docs/planning/upstream-map.json`，记录 `pstack/` 全树（643 个文件）的 upstream → local 映射，并把无本地对应物的路径标成 `removed` / `unmapped` 供人工对齐。
+- **上游同步**：`UPSTREAM.md` 记录 `cursor/plugins@ab87fbc` / pstack `0.15.51`；`scripts/upstream-diff.mjs` 拉取上游 `pstack/`，列出 pin 之后有改动的文件及本地对应路径（`--json` 给机器读）。适配改动不做 patch 文件（文本已重写，patch 会持续冲突），只做**语义对照表**：`--map` 重新生成 `docs/planning/upstream-map.json`，记录 pin 对应 `pstack/` 全树（643 个文件）的 upstream → local 映射，每条标为 `local`（本地存在）/ `missing`（按规则应有、本地缺失）/ `removed` / `unmapped`，供人工对齐。
 
 ---
 
