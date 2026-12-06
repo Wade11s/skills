@@ -7,7 +7,7 @@ derived from **pstack**, part of [cursor/plugins](https://github.com/cursor/plug
 
 - Copyright (c) 2026 Lauren Tan
 - Licensed under the MIT License
-- Pinned at commit `b7b93c3`, pstack version `0.15.48`
+- Pinned at commit `ab87fbc`, pstack version `0.15.51`
 
 The port keeps upstream structure, ordering, and judgement rules, and changes only what
 the Pi platform requires: tool and path names, model configuration, the progress

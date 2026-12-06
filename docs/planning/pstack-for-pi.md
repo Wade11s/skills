@@ -1,6 +1,6 @@
 # pstack-for-pi：迁移调研与实施规划
 
-- 上游：`cursor/plugins` 的 `pstack`，版本 `0.15.48`，pin 到 commit `b7b93c3`（2026-11-26）
+- 上游：`cursor/plugins` 的 `pstack`，版本 `0.15.51`，pin 到 commit `ab87fbc`（2026-12-05）
 - 目标仓库：`Wade11s/skills`（当前为空仓库，遵循 [vercel-labs/skills](https://github.com/vercel-labs/skills) 的目录与发现规则）
 - 目标 agent：Pi（本文基于本机 Pi `1.6.1` 的文档、源码与已装扩展实测）
 - 结论：**可迁移，且 70% 以上是机械改写**。真正需要设计的只有 4 块：子代理协议、模型角色配置、跨技能调用方式、Cursor 专有能力的取舍。
@@ -11,13 +11,13 @@
 
 | 指标 | 数值 |
 |---|---|
-| 上游 skill 数 | 59（另有 `automations/benny` 3 个、2 个 agent persona） |
+| 上游 skill 数 | 59（0.15.48 基线；0.15.51 为 60，新增 `no-prose`。另有 `automations/benny` 3 个、2 个 agent persona） |
 | 上游 SKILL.md 总量 | 1,989 行 |
 | playbook | 22 个，共 320 行；其中 15 个零改动 |
 | principles | 24 个，单个 9–21 行 |
 | 需要实质适配的 SKILL.md | 17 个；其余 40 个只改名称/引用；2 个移除 |
 | 跨技能引用待改写 | ≈267 处 `/name`、45 处 `**name** skill`、54 处 `../name/` |
-| 建议 v1 交付 | 57 个 skill（59 − `make-bot-ui` − `ketchup-video`），2 个 agent 文件降为 references |
+| 建议 v1 交付 | 58 个 skill（60 − `make-bot-ui` − `ketchup-video`），2 个 agent 文件降为 references |
 | 建议工作量 | 约 5 个专注工作日，可按 skill 组并行 |
 
 推荐方案一句话：**`skills/pstack-pi/pstack-*/`（`setup-pstack` 例外）+ 双通道分发（`npx skills add` 与 `pi install`）+ 一份 `docs/harness/pi.md` 适配层 + 用户从 scoped models 指定的 `~/.pi/agent/pstack-models.json`（同 family 最近 → `fallback[角色族]` → 停止）+ `.pstack/<slug>/todo.md` 状态文件 + 子代理三级降级（rex → headless `pi --mode json` → 串行内联）**。
@@ -339,7 +339,7 @@ Pi 没有 todo 工具，所以用**状态文件 + 强制脚本**保证进度可�
 
 ### 3.9 保留 / 适配 / 移除清单
 
-**保留（只改名 + 引用改写，40 个）**：`architect`、`benchmark-checklist`、`blast-radius`、`bro`、`correct`、`in-your-own-words`、`ketchup`、`reframe`、`sharpen`、`teach`、`technical-writing`、`unslop`、`typescript-best-practices`（删 `paths` 字段，glob 并入 description）、`create-formal-verification-skill`、`maintain-formal-verification-skill`、`statechart`、24 个 `principle-*`。
+**保留（只改名 + 引用改写，41 个）**：`architect`、`benchmark-checklist`、`blast-radius`、`bro`、`correct`、`in-your-own-words`、`ketchup`、`no-prose`（0.15.51 新增）、`reframe`、`sharpen`、`teach`、`technical-writing`、`unslop`、`typescript-best-practices`（删 `paths` 字段，glob 并入 description）、`create-formal-verification-skill`、`maintain-formal-verification-skill`、`statechart`、24 个 `principle-*`。
 
 **适配（17 个）**：
 
@@ -372,7 +372,7 @@ Pi 没有 todo 工具，所以用**状态文件 + 强制脚本**保证进度可�
 
 - **文档**：`docs/guide/` 10 页 → 保留 01 setup、02 poteto-mode、03/04/05/06 主体、08 principles、09 make-it-yours、10 recipes；删 07 overnight 的 Automations/Projects 部分与团队协作段。图片 6 张可保留（2.3M，可选压缩）。
 - **许可证**：本仓库根 `LICENSE` 放 MIT（自有部分）；`NOTICE.md` 明确 `skills/pstack-*` 与 `docs/guide/*` 派生自 `cursor/plugins/pstack`（MIT, © 2026 Lauren Tan），附上游 LICENSE 全文与 pin 的 commit。每个派生 SKILL.md 不重复版权头（保持上游清爽风格），归属集中在 NOTICE + README。
-- **上游同步**：`UPSTREAM.md` 记录 `cursor/plugins@b7b93c3` / pstack `0.15.48`；`scripts/upstream-diff.mjs` 拉取上游 `pstack/` 并与本地按"去前缀 + 去适配差异"后的文本做对比，输出"上游有改、本地需跟"的文件清单。适配改动不做 patch 文件（文本已重写，patch 会持续冲突），只做**语义对照表**：`docs/planning/upstream-map.json` 记录 upstream 文件 → 本地文件，供人工对齐。
+- **上游同步**：`UPSTREAM.md` 记录 `cursor/plugins@ab87fbc` / pstack `0.15.51`；`scripts/upstream-diff.mjs` 拉取上游 `pstack/`，列出 pin 之后有改动的文件及本地对应路径（`--json` 给机器读）。适配改动不做 patch 文件（文本已重写，patch 会持续冲突），只做**语义对照表**：`--map` 重新生成 `docs/planning/upstream-map.json`，记录 pin 对应 `pstack/` 全树（643 个文件）的 upstream → local 映射，每条标为 `local`（本地存在）/ `missing`（按规则应有、本地缺失）/ `removed` / `unmapped`，供人工对齐。
 
 ---
 
@@ -439,7 +439,7 @@ Pi 没有 todo 工具，所以用**状态文件 + 强制脚本**保证进度可�
 | 子代理成本失控 | 意外花费 | 并发 ≤4、`swarm` 默认 N 上限、brief 里要求只读优先、README 给成本提示 |
 | 上游持续演进 | 分叉漂移 | pin commit + `upstream-diff.mjs` + 语义对照表；不做 patch 强迫同步 |
 | 许可证/归属 | 合规风险 | NOTICE 保留版权与 MIT 全文；派生说明清晰 |
-| `statechart` 体积与依赖（Java/TLC） | 首次安装慢、跑不起来 | 保留但不进 v1 验收主路径；SKILL.md 增加"缺依赖时的降级"一节 |
+| `statechart` 体积与依赖（Java/TLC；Lean 4 侧还要 `lean`/`lake` `v4.34.1`） | 首次安装慢、跑不起来 | 保留但不进 v1 验收主路径；SKILL.md 写明两种模式下装不上工具链时不得宣称验证跑过 |
 
 ---
 
@@ -482,3 +482,30 @@ Pi 没有 todo 工具，所以用**状态文件 + 强制脚本**保证进度可�
 | [#12](https://github.com/Wade11s/skills/issues/12) | Ship v0.1.0: docs, dual-channel install, release | #3, #6–#11 |
 
 前沿（现在就能开工）：只有 **#1**。它完成后 #2 / #7 / #8 / #9 / #10 可并行（#7–#10 仍需先读 #2 的适配层）。
+
+---
+
+## 8. 上游同步记录
+
+### `0.15.48`（`b7b93c3`，2026-11-26）→ `0.15.51`（`ab87fbc`，2026-12-05）
+
+pin 之间共 62 个提交，其中 3 个改动 `pstack/`，合计 102 个文件（89 新增、13 修改、0 删除）。
+
+| 上游提交 | 内容 | 本地处置 |
+|---|---|---|
+| `4d5593e` #1366 | `/statechart` 增加 Lean 4 证明编译：新增 `scripts/lean/**`（22 个文件：`Extract.lean`、frontends 2 个 / passes 11 个 / backends 4 个模块、`ir.ts`、`pipeline.ts`、`run.ts`、`toolchain.ts`）、7 个 `lean-*.test.ts`、10 套 `lean-corpus` 语料，并改 `statechart.ts`、`worker.ts`、`references/render.md` | `scripts/` 与 `render.md` 1:1 照搬：本地脚本与 pin 逐字节相同，没有需要保留的本地改动；`SKILL.md` 按新版重写 |
+| `eb55343` #1389 | statechart 文案改为 TLA+ / Lean 双模式结构 | 与上一条合并落地 |
+| `aa9d1df` #1422 | 新增 `/no-prose`；`eval.md` 加 preregister、`k>=2`、异厂盲评、ITT；help 与 recipes 增条目；guide 06/09 更新 | 新技能 `pstack-no-prose`；`eval.md` 合并平台差异；help 索引、README、guide 三处同步 |
+
+本次的平台适配（判断规则未改）：
+
+| 位置 | 上游 | 本地 |
+|---|---|---|
+| `eval.md` 第 4 步 | `claude-opus-5-5-medium-fast` | `swarm workers` 角色 + 读 harness |
+| `eval.md` 第 6 步 | `agent-transcripts/`、`~/.cursor/projects/*/` | `rex-subagent logs <handle>`、`$PI_SESSION_FILE`、禁止跨 workspace 读会话 |
+| `no-prose` 第 1 步 | `.cursor/rules/**`、`.cursor/skills/**` | `skills/**/SKILL.md`、`.agents/skills/**` |
+| `no-prose` 第 3 步 | `../poteto-mode/playbooks/eval.md` | `../pstack-poteto-mode/playbooks/eval.md` |
+| help 的 recipes | `poteto-help/references/recipes.md` | 本仓无该文件，落点是 `docs/guide/10-recipes-and-pitfalls.md`（补 `/skill:pstack-reframe`、`/skill:pstack-no-prose`） |
+| statechart 的 `SKILL.md` | 正文直接写 `references/render.md` | `[references/render.md](references/render.md)`，并保留“工具链装不上就不要宣称验证跑过”一句，扩写为两种模式都适用 |
+
+验证：`node scripts/upstream-diff.mjs` 输出 `no upstream changes since ab87fbc on main`；`npm run validate` 通过（58/58）。
