@@ -86,7 +86,7 @@ file; the validator rejects a mapping block anywhere else.
 
 ## Upstream
 
-- Upstream: `cursor/plugins`, directory `pstack`, version `0.15.48`, commit `b7b93c3`.
+- Upstream: `cursor/plugins`, directory `pstack`, version `0.15.51`, commit `ab87fbc`.
 - Porting rule: keep upstream structure, order, and judgement. Change platform
   semantics only: tool names, paths, model config, progress mechanism, and the removal of
   Cursor-only features. Do not rewrite prose that already reads correctly on Pi.

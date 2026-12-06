@@ -2,13 +2,14 @@
 /**
  * Report upstream pstack files that changed since the pinned commit, mapped to local paths.
  *
- * Read-only. Clones `cursor/plugins` into .cache/ if needed, fetches the default branch, and
- * prints one line per changed upstream path with its local counterpart.
+ * Read-only, except for `--map`. Clones `cursor/plugins` into .cache/ if needed, fetches the
+ * default branch, and prints one line per changed upstream path with its local counterpart.
  *
  * Usage: node scripts/upstream-diff.mjs [--json]
+ *        node scripts/upstream-diff.mjs --map   # regenerate docs/planning/upstream-map.json
  */
 
-import { existsSync, mkdirSync } from "node:fs";
+import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -16,7 +17,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CACHE = path.join(ROOT, ".cache", "upstream-plugins");
 const UPSTREAM = "https://github.com/cursor/plugins.git";
-const PIN = "b7b93c36be9bcc36a74db438e0fd385d660bc559";
+const PIN = "ab87fbc2134ca71833bfb23e44ac4cb398960053";
 const SCOPE = "pstack/";
 
 function git(args, options = {}) {
@@ -85,9 +86,42 @@ export function localPath(upstreamPath) {
   return `(unmapped) ${relative}`;
 }
 
+function mapEntry(upstreamPath) {
+  const local = localPath(upstreamPath);
+  if (local === "(removed)") return { upstream: upstreamPath, local: null, status: "removed" };
+  if (local.startsWith("(unmapped)")) {
+    return { upstream: upstreamPath, local: null, status: "unmapped" };
+  }
+  return { upstream: upstreamPath, local, status: "local" };
+}
+
 function main() {
   ensureClone();
   const branch = defaultBranch();
+
+  if (process.argv.includes("--map")) {
+    const tree = git(["ls-tree", "-r", "--name-only", `origin/${branch}`, "--", SCOPE], {
+      cwd: CACHE,
+    });
+    const entries = [
+      ...new Set(
+        tree
+          .split("\n")
+          .map((line) => line.trim())
+          .filter(Boolean),
+      ),
+    ]
+      .sort()
+      .map(mapEntry);
+    const target = path.join(ROOT, "docs", "planning", "upstream-map.json");
+    mkdirSync(path.dirname(target), { recursive: true });
+    writeFileSync(target, `${JSON.stringify({ pin: PIN, branch, scope: SCOPE, entries }, null, 2)}\n`);
+    process.stdout.write(
+      `wrote ${entries.length} mapping(s) to ${path.relative(ROOT, target)}\n`,
+    );
+    return;
+  }
+
   const output = git(
     ["log", "--name-only", "--pretty=format:", `${PIN}..origin/${branch}`, "--", SCOPE],
     { cwd: CACHE },

@@ -5,8 +5,8 @@ pstack-for-pi is a port of **pstack**, part of
 
 | | |
 |---|---|
-| Upstream version | pstack `0.15.48` |
-| Pinned commit | `b7b93c36be9bcc36a74db438e0fd385d660bc559` (2026-11-26) |
+| Upstream version | pstack `0.15.51` |
+| Pinned commit | `ab87fbc2134ca71833bfb23e44ac4cb398960053` (2026-12-05) |
 | Local root | `skills/pstack-pi/` |
 | License | MIT, copyright Lauren Tan. See `NOTICE.md`. |
 
@@ -40,8 +40,9 @@ node scripts/upstream-diff.mjs
 
 The script clones the upstream repository into `.cache/` once, fetches the default branch and
 the pinned commit, then prints every upstream path that changed since the pin, mapped to its
-local counterpart. It does not modify anything. Delete `.cache/upstream-plugins` after moving
-the pin, so the cache refetches from scratch.
+local counterpart. It modifies nothing, except with `--map`, which regenerates
+`docs/planning/upstream-map.json` for every upstream path at the pin. Delete
+`.cache/upstream-plugins` after moving the pin, so the cache refetches from scratch.
 
 To take a change:
 
@@ -49,3 +50,4 @@ To take a change:
 2. Decide whether it is judgement or platform. Judgement changes are ported; platform ones
    are translated through the harness.
 3. Update the pinned commit in this file and in `scripts/upstream-diff.mjs`.
+4. Run `node scripts/upstream-diff.mjs --map` and commit the refreshed mapping table.
