@@ -28,6 +28,14 @@ A misreading shows up in the restatement, where it costs one message to correct.
 
 The agent names what an expert would do that you didn't ask for, the raw material they'd start from, their methods and tools, and an outside check that the result is right. It hands back your prompt rewritten to ask for that and doesn't do the task. Send the rewrite when it reads right.
 
+## Find the expert words with `/skill:pstack-reframe`
+
+```text
+/skill:pstack-reframe a page that lists every card and updates as new ones arrive, so two people see it together
+```
+
+[`/skill:pstack-reframe`](../../skills/pstack-pi/pstack-reframe/SKILL.md) starts from what you wrote and your own files, not a summary. It lists the two or three problems your description could be, gives each the one term that names it plus the sign that tells them apart, then teaches the vocabulary for the likely one: 8 to 12 ranked terms, each with a real system that uses it that way, and the neighboring fields that solved the same shape of problem under other names. You get your own description back in those words, ready to dictate scope. Confirm each link before you trust the terms.
+
 ## Prototype before you pick
 
 ```text
@@ -107,6 +115,14 @@ You get faster, slower, no measurable difference, or inconclusive, with the run 
 ```
 
 The fix lands in the repo as architecture, a type, a lint, or a test, so the next agent can't make the mistake.
+
+## Prune agent-facing prose with `/skill:pstack-no-prose`
+
+```text
+/skill:pstack-no-prose .
+```
+
+[`/skill:pstack-no-prose`](../../skills/pstack-pi/pstack-no-prose/SKILL.md) inventories the prose in scope, deletes claims that restate code or a check that already enforces them, turns the mechanically enforceable ones into types, lints, or tests, and keeps only judgment calls that no check can catch. Prose that survives runs a 3-arm blinded ablation, and anything that misses the pre-registered bar gets deleted. Start with a single directory when you want to see the pattern before auditing a whole repo.
 
 ## Ask how without starting the work
 

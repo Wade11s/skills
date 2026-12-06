@@ -71,13 +71,14 @@ Every skill is invoked as `/skill:<name>`. `setup-pstack` is the one name withou
 | `pstack-technical-writing` | docs, RFCs, READMEs, PR descriptions, commits |
 | `pstack-typescript-best-practices` | reading or editing TypeScript |
 | `pstack-correct` | turn repeated corrections into structural checks |
+| `pstack-no-prose` | audit agent-facing prose, encode what it can, prune the rest |
 | `pstack-benchmark-checklist` | vet a number before reporting it |
 | `pstack-show-me-your-work` | keep an auditable decision trail |
 | `pstack-create-verification-skill` | generate a skill that drives the real app |
 | `pstack-maintain-verification-skill` | keep that skill and its feature map honest |
 | `pstack-create-formal-verification-skill` | generate a model-checking skill |
 | `pstack-maintain-formal-verification-skill` | re-sync a formal model after code changes |
-| `pstack-statechart` | check a TLA+ model and draw it |
+| `pstack-statechart` | check a TLA+ model or a Lean 4 proof and draw it |
 | `pstack-automate-me` | turn working habits into a personal mode skill |
 
 ## Principles

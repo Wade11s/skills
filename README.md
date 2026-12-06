@@ -12,7 +12,7 @@ two install channels, one skill format.
 **pstack-for-pi** is [pstack](https://github.com/cursor/plugins/tree/main/pstack), ported to
 Pi and stripped of everything that only works in Cursor.
 
-- 57 skills: one orchestrator, 22 playbooks, 24 principles, and the situational skills they
+- 58 skills: one orchestrator, 22 playbooks, 24 principles, and the situational skills they
   route to.
 - Rigorous by default: repro first, prove on the real artifact, keep a decision trail.
 - Parallel when it helps: arena, swarm, and interrogate fan out through local rex delegates,
@@ -60,7 +60,7 @@ A one-page Chinese quickstart: [`docs/guide/zh/quickstart.md`](docs/guide/zh/qui
 | Entry | `pstack-poteto-mode`, `setup-pstack`, `pstack-help` |
 | Understand | `pstack-how`, `pstack-why`, `pstack-teach`, `pstack-recall`, `pstack-reflect`, `pstack-ketchup`, `pstack-bro`, `pstack-in-your-own-words`, `pstack-sharpen`, `pstack-reframe` |
 | Design | `pstack-architect`, `pstack-arena`, `pstack-swarm`, `pstack-interrogate`, `pstack-figure-it-out`, `pstack-blast-radius` |
-| Build | `pstack-tdd`, `pstack-unslop`, `pstack-no-comments`, `pstack-technical-writing`, `pstack-typescript-best-practices`, `pstack-correct`, `pstack-benchmark-checklist` |
+| Build | `pstack-tdd`, `pstack-unslop`, `pstack-no-comments`, `pstack-technical-writing`, `pstack-typescript-best-practices`, `pstack-correct`, `pstack-no-prose`, `pstack-benchmark-checklist` |
 | Verify | `pstack-show-me-your-work`, `pstack-create-verification-skill`, `pstack-maintain-verification-skill`, `pstack-create-formal-verification-skill`, `pstack-maintain-formal-verification-skill`, `pstack-statechart` |
 | Meta | `pstack-automate-me` |
 | Principles | 24 `pstack-principle-*` skills |
