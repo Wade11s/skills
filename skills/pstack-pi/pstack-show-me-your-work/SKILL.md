@@ -64,7 +64,7 @@ Correct the log, not the story. The audit never edits or removes a row, even an 
 
 ## Cross-model review of the trail
 
-Before handing back, delegate the review to a model from another provider than the one that did the work (`$PI_PROVIDER`). Self-review is not a substitute. The delegate reads the audit trail and the run's transcript, then flags what the user should pay attention to. Not a redo of the work, a scan for what's suboptimal or risky. Pick the delegate's model and level per the harness.
+Before handing back, delegate the review to a model whose real provider differs from the parent's, determined by the harness's [real-provider rule](../pstack-poteto-mode/references/harness.md#55-panels-and-real-providers). Self-review is not a substitute. The delegate reads the audit trail and the run's transcript, then flags what the user should pay attention to. Not a redo of the work, a scan for what's suboptimal or risky. Pick the delegate's model and level per the harness.
 
 - Decisions logged with weak or absent evidence.
 - Verification steps skipped or claimed without proof in the transcript.

@@ -239,7 +239,7 @@ pi install git:github.com/Wade11s/skills@v0.1.0
 - `group`：一次 objective 一个 Session（如 `pstack-<task-slug>`）；`name` 用角色名（`arena-runner-1`、`judge`、`verifier-a`）。
 - 结构化的 brief 模板放进 `pstack-poteto-mode/references/brief.md`（由现有 Subagents 段落 + worker.md 提炼），所有 spawn 都引用它，避免 6 个文件各写一版。
 - `swarm` / `arena` / `interrogate` 的“一次消息里 spawn N 个” → 一轮内连续多次 `rex_spawn`，然后 `rex_wait {handles, any: true}` 收结果，逐批处理。
-- 竞速/评审需要“不同厂商”：用 `$PI_PROVIDER` 判断父模型厂商，从 `arena cross-judge pool` 里取第一个不同 provider 的 entry。
+- 竞速/评审需要“不同厂商”：按 harness §5.5 的 real provider 规则归一化父子两侧（`magpie` 取 model 第一段；`openrouter` 取第一、二个 `/` 之间那段），在 `arena cross-judge pool` 里取第一个 real provider 已知且与父不同的 entry。
 - `autopilot-full` 的“owner 云 agent” → 本机长期存活的 rex Tab（同一 handle 多轮 `send`），并保留“假设 VM 会死”的 push-first 纪律。
 
 **P2 headless（无 rex 时的零依赖党底）**

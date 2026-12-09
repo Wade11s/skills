@@ -50,8 +50,9 @@ using comma-separated numbers for a list role.
 | `swarm workers` | workers | list or single; list = one model per arm |
 | `interrogate reviewers` | panel | list, one adversary per entry |
 
-A panel list is a list: order sets priority, and a cross-judge must come from a provider
-other than the parent's (`$PI_PROVIDER`).
+A panel list is a list: order sets priority. For `arena cross-judge pool`, apply the
+harness's [real-provider rule](../pstack-poteto-mode/references/harness.md#55-panels-and-real-providers)
+when checking diversity against the parent; raw `provider` values alone do not establish it.
 
 ## 4. Ask for the fallbacks
 

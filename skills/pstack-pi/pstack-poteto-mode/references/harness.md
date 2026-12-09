@@ -40,7 +40,7 @@ ships with the orchestrator.
 | `~/.cursor/rules/pstack-models.mdc` | `~/.pi/agent/pstack-models.json` |
 | `~/.cursor/skills/`, `.cursor/skills/` | `~/.agents/skills/`, `.agents/skills/` |
 | `agent-transcripts/<uuid>.jsonl` | `$PI_SESSION_FILE`, or the workspace session directory |
-| parent vendor check | `$PI_PROVIDER` and `$PI_MODEL` |
+| parent vendor check | `$PI_PROVIDER` and `$PI_MODEL`, normalized by section 5.5 |
 | todolist tool | the run's `todo.md`, section 7 |
 | `AskQuestion` | numbered options in the reply |
 | `/loop` | removed; no mapping |
@@ -207,11 +207,29 @@ An unassigned role with `on_unassigned: "ask"` sends the reader to
 `../setup-pstack/SKILL.md` for the role step, then resumes. `"fallback"` uses
 `fallback[family]` directly.
 
-### 5.5 Panels
+### 5.5 Panels and real providers
 
 - A list role keeps its order. One delegate per entry.
-- A cross-judge must come from a provider other than the parent's: compare with
-  `$PI_PROVIDER`. If no entry qualifies, skip the judge and say so.
+- A cross-judge or cross-model reviewer must come from a real provider other than the
+  parent's. Determine the real provider on both sides with the same rule:
+  - For a parent, the invocation provider and model are `$PI_PROVIDER` and `$PI_MODEL`.
+    For a candidate, they are the resolved entry's `provider` and `model`.
+  - When the invocation provider is `magpie`, it is a local gateway, not the real
+    provider. Use the part of the model before its first `/` instead. Thus `magpie` with
+    `zhipu/glm-5.4` has real provider `zhipu`.
+  - `openrouter/*` is another gateway, but its model id names the upstream: use the
+    segment between the first and second `/`. Thus `openrouter/meta/muse-ember-1.1:free`
+    has real provider `meta`, and `openrouter/stealth/tinsel-alpha` has `stealth`. An
+    `openrouter/*` model with no second `/` has an unknown real provider and cannot
+    qualify as a different-provider reviewer. A `magpie` model with no `/` likewise has
+    an unknown real provider.
+  - For other invocation providers, the invocation provider is the real provider.
+- Take the first candidate whose real provider is known and differs from the parent's.
+  A shared raw `provider` value does not prove a match, and a different raw value does
+  not prove diversity. If no candidate qualifies, skip the cross-review and say the
+  vendor check could not run.
+- Use this normalization only for provider-diversity checks. Model resolution and
+  delegate spawning still use the configured invocation provider and full model id.
 - Never hardcode a vendor name, model name, or default panel.
 
 ## 6. Session facts
@@ -223,7 +241,7 @@ person types in their own terminal.
 |---|---|
 | `PI_SESSION_FILE` | this run's transcript; audit and reflection read it |
 | `PI_SESSION_ID` | identify the run in notes and handoffs |
-| `PI_PROVIDER`, `PI_MODEL` | parent vendor and model for panel and judge decisions |
+| `PI_PROVIDER`, `PI_MODEL` | parent invocation provider and model; derive the real provider per section 5.5 |
 | `PI_REASONING_LEVEL` | the parent's current thinking level |
 
 `PI_SESSION_FILE` is unset for ephemeral sessions and for headless delegates, which run

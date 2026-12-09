@@ -87,7 +87,7 @@ Delegate through the tiers in the harness: rex when its tools are present, headl
 
 **One objective per `group`.** Name each tab for its role (`arena-runner-1`, `judge`, `verifier-a`). Fan out at most four at once; queue the rest.
 
-You own every delegate's work. Review the diff and write your own summary. A second opinion is the same prompt on another provider's model.
+You own every delegate's work. Review the diff and write your own summary. A second opinion is the same prompt on a model with a different real provider, determined by the harness's [real-provider rule](references/harness.md#55-panels-and-real-providers).
 
 **Fresh delegates by default.** Give a fix round, a follow-up, a retry, or the next queue item to a fresh delegate with the original brief, every later directive, and the prior delegate's report and branch. Continue an existing rex run only when the work needs state that lives in it and is costly to move: its checkout, its uncommitted changes, or a process it still runs.
 

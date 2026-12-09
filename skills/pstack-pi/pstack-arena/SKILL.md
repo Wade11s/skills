@@ -25,7 +25,7 @@ If a candidate produces no output, proceed with N-1 and note the dropout.
 
 ## Phase C: Cross-judge
 
-After all Phase B candidates complete, delegate one judge whose tool set is `read`, `grep`, and `find`, from the `arena cross-judge pool` role, resolved per the harness. The judge must come from a provider other than the parent's: compare with `$PI_PROVIDER` and take the first pool entry that differs. If no entry qualifies, skip the judge and say the vendor check could not run. When an entry leaves the scoped set, the harness resolves it or the seat is skipped, and you say which. While you read in Phase D, the judge scores each candidate, by path label, on each rubric criterion and recommends a base.
+After all Phase B candidates complete, delegate one judge whose tool set is `read`, `grep`, and `find`, from the `arena cross-judge pool` role, resolved per the harness. Select the judge with the harness's real-provider rule: normalize both the parent and each resolved entry, then take the first entry whose real provider is known and differs from the parent's. If no entry qualifies, skip the judge and say the vendor check could not run. When an entry leaves the scoped set, the harness resolves it or the seat is skipped, and you say which. While you read in Phase D, the judge scores each candidate, by path label, on each rubric criterion and recommends a base.
 
 ## Phase D: Pick a base
 
